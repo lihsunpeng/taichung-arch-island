@@ -38,4 +38,4 @@
 - 大坑清新橋（蝴蝶橋）：深綠雙翼羽狀扇形＋中央雙桅＋拱紋欄杆。
 - 石岡情人木橋：淺棕膠合木大拱＋三角木桁架＋木欄杆、無橋墩。
 - 每座照照片外框建模、標籤同色；可愛風自動粉彩化（粉藍/粉綠/粉紅/粉黃），其他風格維持飽和原色。?bridge=橋名 深連結逐橋驗收。
-- 截圖：shots/desktop-bridges-v3.png、shots/cute-bridges-v3.png、shots/bridge-gaomei.png、shots/bridge-butterfly.png、shots/phone-bridges-v3.png。
+- 截圖：shots/desktop-bridges-v4.png、shots/cute-bridges-v4.png、shots/bridge-gaomei.png、shots/bridge-butterfly.png、shots/phone-bridges-v4.png。
