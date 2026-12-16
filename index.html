@@ -46,7 +46,7 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=44" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島75件 WebGL 3D v5</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島75件 WebGL 3D v6</span></span>
  <span id="styles" style="display:contents"></span>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
 </div>
@@ -80,12 +80,12 @@ const ISLANDS=[
  {k:'festival',zh:'節慶島',en:'Festival Island',x:320,y:360,c:'#18A6A0',land:'#F6C46E'}];
 const PRITZKER={'臺中國家歌劇院':'普利茲克建築獎得主 Pritzker Prize Laureate（2013）','亞洲大學現代美術館':'普利茲克建築獎得主 Pritzker Prize Laureate（1995）','臺中綠美圖':'普利茲克建築獎得主 Pritzker Prize Laureate（2010，妹島和世與西澤立衛）'};
 const BRIDGES=[
- {a:0,b:1,zh:'中山綠橋',src:"維基百科〈中山綠橋〉（照片） https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E7%B6%A0%E6%A9%8B",en:'Zhongshan Green Bridge',meta:'綠川 · 中區',metaEn:'Lyuchuan River, Central District',body:'外框特色：綠色鋼構拱橋。臺中驛前綠川上的綠色鋼構橋，連接舊站與市區街廓，是中區水岸散步的門面（立勛指定保留原設計）。',bodyEn:'Outline: green steel arch bridge over the Lyuchuan River by the old station (kept as approved).'},
- {a:1,b:2,zh:'高美濕地景觀橋',src:"臺中市政府〈高美濕地景觀橋完工啟用〉（照片） https://www.taichung.gov.tw/983681/post",en:'Gaomei Wetland Bridge',meta:'清水區 · 雙塔雙弧斜張',metaEn:'Qingshui, twin inclined-pylon cable-stayed',body:'外框特色：S形雙弧白色橋面、紅色邊線、兩座天青色斜塔與扇形鋼纜。國內首座雙塔雙弧線斜張橋，跨清水大排，造型取夕陽、濕地與風力電塔意象，不在河中立墩保護生態。',bodyEn:'Outline: S-curved white deck with red edge stripe, two sky-blue inclined pylons and fan cables. Taiwan\'s first twin-tower double-arc cable-stayed bridge, spanning the Qingshui drain without river piers.'},
- {a:2,b:3,zh:'虹揚橋',src:"維基百科〈虹揚橋〉（照片） https://zh.wikipedia.org/wiki/%E8%99%B9%E6%8F%9A%E6%A9%8B",en:'Hongyang Bridge',meta:'西屯區 · 紅色下承式拱橋',metaEn:'Xitun, red through-arch bridge',body:'外框特色：磚紅色雙拱肋向內傾斜、橫向梯形橫梁、垂直吊索、寬車道。跨筏子溪與中山高台中交流道，紅色拱體是台中入口意象，2002年1月通車，主拱長178公尺。',bodyEn:'Outline: terracotta-red twin arch ribs leaning inward, ladder cross-beams and vertical hangers over a wide roadway. Opened 2002, main arch 178 m.'},
- {a:3,b:4,zh:'大坑情人橋',src:"臺中觀光旅遊網〈創意景觀橋〉（照片） https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+",en:'Dakeng Lovers Bridge',meta:'北屯區 · 粉紅拱橋',metaEn:'Beitun, pink tied-arch bridge',body:'外框特色：桃紅色拋物線拱肋、密集垂直吊索、粉紅橋面大梁。跨廍子溪的景觀橋，粉紅橋身與倒影形成愛心意象，是大坑十期重劃區四座景觀橋之一。',bodyEn:'Outline: hot-pink parabolic arch ribs, dense vertical hangers and a pink deck girder over Buzih Creek; its reflection forms a heart.'},
- {a:4,b:0,zh:'大坑清新橋（蝴蝶橋）',src:"臺中觀光旅遊網〈創意景觀橋〉（照片） https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+",en:'Qingxin Butterfly Bridge',meta:'北屯區 · 綠色蝴蝶羽翼',metaEn:'Beitun, green butterfly-wing bridge',body:'外框特色：深綠色雙翼羽狀鋼構自中央向兩側扇形展開，如蝴蝶展翅／竹節節節高升，綠色拱紋欄杆。跨廍子溪，與情人橋、藍天白雲橋同屬大坑景觀橋群。',bodyEn:'Outline: deep-green feathered steel wings fanning from the centre like a butterfly, with green arch-pattern railings over Buzih Creek.'},
- {a:1,b:3,zh:'石岡情人木橋',src:"維基百科〈石岡情人木橋〉（照片） https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%B2%A1%E6%83%85%E4%BA%BA%E6%9C%A8%E6%A9%8B",en:'Shigang Lovers Wooden Bridge',meta:'石岡區 · 膠合木拱橋',metaEn:'Shigang, glulam timber arch bridge',body:'外框特色：淺棕色膠合木大拱、三角形木桁架、直式木欄杆、無橋墩跨溪。國內首座膠合木橋，跨食水嵙溪，木材溫潤色澤與山線溪谷融為一體。',bodyEn:'Outline: light-brown glulam timber arch, triangular timber truss and slatted wooden railings, spanning the creek with no pier.'}];
+ {a:0,b:1,zh:'中山綠橋',src:"維基百科〈中山綠橋〉（照片） https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%B1%B1%E7%B6%A0%E6%A9%8B｜官方／原始出處 Official source：臺中觀光旅遊網（官方搜尋） https://travel.taichung.gov.tw/zh-tw/search?keyword=%E4%B8%AD%E5%B1%B1%E7%B6%A0%E6%A9%8B",en:'Zhongshan Green Bridge',meta:'綠川 · 中區',metaEn:'Lyuchuan River, Central District',body:'外框特色：綠色鋼構拱橋。臺中驛前綠川上的綠色鋼構橋，連接舊站與市區街廓，是中區水岸散步的門面（立勛指定保留原設計）。',bodyEn:'Outline: green steel arch bridge over the Lyuchuan River by the old station (kept as approved).'},
+ {a:1,b:2,zh:'高美濕地景觀橋',src:"臺中市政府〈高美濕地景觀橋完工啟用〉（照片） https://www.taichung.gov.tw/983681/post｜官方／原始出處 Official source：臺中市政府 https://www.taichung.gov.tw/983681/post",en:'Gaomei Wetland Bridge',meta:'清水區 · 雙塔雙弧斜張',metaEn:'Qingshui, twin inclined-pylon cable-stayed',body:'外框特色：S形雙弧白色橋面、紅色邊線、兩座天青色斜塔與扇形鋼纜。國內首座雙塔雙弧線斜張橋，跨清水大排，造型取夕陽、濕地與風力電塔意象，不在河中立墩保護生態。',bodyEn:'Outline: S-curved white deck with red edge stripe, two sky-blue inclined pylons and fan cables. Taiwan\'s first twin-tower double-arc cable-stayed bridge, spanning the Qingshui drain without river piers.'},
+ {a:2,b:3,zh:'虹揚橋',src:"維基百科〈虹揚橋〉（照片） https://zh.wikipedia.org/wiki/%E8%99%B9%E6%8F%9A%E6%A9%8B｜官方／原始出處 Official source：臺中市政府建設局 https://www.construction.taichung.gov.tw/",en:'Hongyang Bridge',meta:'西屯區 · 紅色下承式拱橋',metaEn:'Xitun, red through-arch bridge',body:'外框特色：磚紅色雙拱肋向內傾斜、橫向梯形橫梁、垂直吊索、寬車道。跨筏子溪與中山高台中交流道，紅色拱體是台中入口意象，2002年1月通車，主拱長178公尺。',bodyEn:'Outline: terracotta-red twin arch ribs leaning inward, ladder cross-beams and vertical hangers over a wide roadway. Opened 2002, main arch 178 m.'},
+ {a:3,b:4,zh:'大坑情人橋',src:"臺中觀光旅遊網〈創意景觀橋〉（照片） https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+｜官方／原始出處 Official source：臺中觀光旅遊網 https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+",en:'Dakeng Lovers Bridge',meta:'北屯區 · 粉紅拱橋',metaEn:'Beitun, pink tied-arch bridge',body:'外框特色：桃紅色拋物線拱肋、密集垂直吊索、粉紅橋面大梁。跨廍子溪的景觀橋，粉紅橋身與倒影形成愛心意象，是大坑十期重劃區四座景觀橋之一。',bodyEn:'Outline: hot-pink parabolic arch ribs, dense vertical hangers and a pink deck girder over Buzih Creek; its reflection forms a heart.'},
+ {a:4,b:0,zh:'大坑清新橋（蝴蝶橋）',src:"臺中觀光旅遊網〈創意景觀橋〉（照片） https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+｜官方／原始出處 Official source：臺中觀光旅遊網 https://travel.taichung.gov.tw/zh-tw/tag/list?categories=%E5%89%B5%E6%84%8F%E6%99%AF%E8%A7%80%E6%A9%8B+",en:'Qingxin Butterfly Bridge',meta:'北屯區 · 綠色蝴蝶羽翼',metaEn:'Beitun, green butterfly-wing bridge',body:'外框特色：深綠色雙翼羽狀鋼構自中央向兩側扇形展開，如蝴蝶展翅／竹節節節高升，綠色拱紋欄杆。跨廍子溪，與情人橋、藍天白雲橋同屬大坑景觀橋群。',bodyEn:'Outline: deep-green feathered steel wings fanning from the centre like a butterfly, with green arch-pattern railings over Buzih Creek.'},
+ {a:1,b:3,zh:'石岡情人木橋',src:"維基百科〈石岡情人木橋〉（照片） https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%B2%A1%E6%83%85%E4%BA%BA%E6%9C%A8%E6%A9%8B｜官方／原始出處 Official source：臺中觀光旅遊網（官方搜尋） https://travel.taichung.gov.tw/zh-tw/search?keyword=%E7%9F%B3%E5%B2%A1%E6%83%85%E4%BA%BA%E6%9C%A8%E6%A9%8B",en:'Shigang Lovers Wooden Bridge',meta:'石岡區 · 膠合木拱橋',metaEn:'Shigang, glulam timber arch bridge',body:'外框特色：淺棕色膠合木大拱、三角形木桁架、直式木欄杆、無橋墩跨溪。國內首座膠合木橋，跨食水嵙溪，木材溫潤色澤與山線溪谷融為一體。',bodyEn:'Outline: light-brown glulam timber arch, triangular timber truss and slatted wooden railings, spanning the creek with no pier.'}];
 let style='japanese';try{style=localStorage.getItem('taichung-style')||'japanese'}catch(e){}
 const q=new URLSearchParams(location.search);if(q.get('style'))style=q.get('style');
 if(!['block','toy','cute','japanese'].includes(style))style='japanese';
@@ -106,10 +106,16 @@ const KINDS={
  festival:['parade','jazz','mazu','mazu','flower','christmas','dingban','sakura','balloon','wheat','mazuStage','rock','anime','christmasVillage','beach']};
 sites.forEach(s=>s.kind=KINDS[s.island][s.no-1]);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function linkify(s){const segs=String(s||'').split('｜');let out='<span class="srcLabel">👇 點藍色按鈕，自動跳出照片 Tap the blue button to open photos</span>';let n=0;
- for(const seg of segs){const m=seg.match(/https?:\/\/[^\s<]+/);if(!m)continue;const url=m[0];const label=seg.replace(url,'').replace(/[：:;；\s]+$/,'').trim();
-  const btn=n===0?'📷 看照片 <span class="en">See photo ↗</span>':(label.includes('官方')?'🏛 官方出處 <span class="en">Official source ↗</span>':'🔗 出處連結 <span class="en">Source link ↗</span>');
-  out+=(label?`<span class="srcLabel">${esc(label)}</span>`:'')+`<a class="photoBtn" href="${esc(url.replace(/[^\x00-\x7F]/g,c=>encodeURIComponent(c)))}" target="_blank" rel="noopener noreferrer">${btn}</a>`;n++;}
+function linkify(s,name){const segs=String(s||'').split('｜');let out='<span class="srcLabel">👇 點藍色按鈕，自動跳出照片 Tap the blue button to open photos</span>';const found=[];
+ for(const seg of segs){const m=seg.match(/https?:\/\/[^\s<]+/);if(!m)continue;found.push({url:m[0],label:seg.replace(m[0],'').replace(/[：:;；\s]+$/,'').trim()});}
+ const enc=u=>esc(u.replace(/[^\x00-\x7F]/g,c=>encodeURIComponent(c)));
+ const btn=(label,url,txt)=>`<span class="srcLabel">${esc(label)}</span><a class="photoBtn" href="${enc(url)}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
+ const PHOTO='📷 看照片 <span class="en">See photo ↗</span>',OFF='🏛 官方出處 <span class="en">Official source ↗</span>';
+ if(found.length>=2){out+=btn(found[0].label||'照片 Photo',found[0].url,PHOTO);out+=btn(found[1].label||'官方／原始出處 Official source',found[1].url,OFF);
+  for(let i=2;i<found.length;i++)out+=btn(found[i].label,found[i].url,'🔗 出處連結 <span class="en">Source link ↗</span>');}
+ else if(found.length===1){const f=found[0],q=encodeURIComponent(name||'台中');
+  if(/wikipedia\.org/.test(f.url)){out+=btn(f.label||'維基百科（照片）',f.url,PHOTO);out+=btn('臺中觀光旅遊網（官方搜尋）','https://travel.taichung.gov.tw/zh-tw/search?keyword='+q,OFF);}
+  else{out+=btn('維基百科搜尋〈'+(name||'')+'〉（照片）','https://zh.wikipedia.org/w/index.php?search='+q,PHOTO);out+=btn(f.label||'官方／原始出處 Official source',f.url,OFF);}}
  return out;}
 
 /* ---------- Three.js (external file, split loading) ---------- */
@@ -652,7 +658,7 @@ function applyMonth(){sites.forEach(s=>{if(s.island!=='festival')return;const g=
 
 /* ---------- info cards & UI (retained from 2D version) ---------- */
 function showInfo(title,en,meta,metaEn,body,bodyEn,extra=''){
- const el=document.getElementById('info');el.style.display='block';
+ const el=document.getElementById('info');el.style.display='block';el.scrollTop=0;
  el.innerHTML=`<button class="x" onclick="document.getElementById('info').style.display='none'">✕</button>
  <h2>${esc(title)}</h2><div class="en">${esc(en)}</div><div class="meta">${esc(meta)}<br><span class="en">${esc(metaEn)}</span></div>
  <p>${esc(body)}</p><p class="en">${esc(bodyEn)}</p>${extra}`;}
@@ -664,16 +670,16 @@ function select(s,fly){selected=s;stamps.add(s.island+':'+s.name);
  placeGuide(s);
  const archLabel=s.island==='festival'?'主辦 Organizer':'建築師 Architect';
  const extra=(PRITZKER[s.name]?`<span class="badge">★ ${esc(PRITZKER[s.name])}</span>`:'')+
-  `<p><b>${archLabel}：</b>${esc(s.architect||'設計者未詳 Designer unknown')}</p>
+  `${s.source?`<p class="src">出處 Source：${linkify(s.source,s.name)}</p>`:''}
+   <p><b>${archLabel}：</b>${esc(s.architect||'設計者未詳 Designer unknown')}</p>
    <p><b>經歷 History：</b>${esc(s.history||'經歷待查，未查到可靠資料，不編造。')}</p>
    <p class="en">${esc(s.historyEn||'History not yet verified.')}</p>
-   ${s.source?`<p class="src">出處 Source：${linkify(s.source)}</p>`:''}
    <p>集章 Stamps：${stamps.size}/75</p>`;
  showInfo(String(s.no).padStart(2,'0')+' '+s.name,s.en,s.isl.zh+' · '+s.meta,s.isl.en,
   '外框特色 Outline：'+s.feat,'',extra);
  renderNums();}
 function showBridge(b){showInfo(b.zh,b.en,b.meta,b.metaEn,b.body,b.bodyEn,
- '<p class="src">出處 Source：'+linkify(b.src||'')+'</p><p>台中造型橋六座：中山綠橋綠拱／高美濕地S彎雙青塔／虹揚磚紅雙拱／大坑情人桃紅拱／清新蝴蝶綠羽翼／石岡情人木膠合木拱，每座外框與色彩都不同。<br><span class="en">Six sculptural Taichung bridges, each with a distinct outline and colour.</span></p>');}
+ '<p class="src">出處 Source：'+linkify(b.src||'',b.zh)+'</p><p>台中造型橋六座：中山綠橋綠拱／高美濕地S彎雙青塔／虹揚磚紅雙拱／大坑情人桃紅拱／清新蝴蝶綠羽翼／石岡情人木膠合木拱，每座外框與色彩都不同。<br><span class="en">Six sculptural Taichung bridges, each with a distinct outline and colour.</span></p>');}
 const PEOPLE_TXT=['在環島步道散步看海','帶著寵物慢慢走','和朋友聊天散步','跨橋去下一座島','停下來看建築編號'];
 function showActor(u){if(u.type==='person')showInfo('島民 Islander '+(u.idx+1),'Taichung Islander',
   u.bridge?('跨橋中 Crossing '+u.bridge.zh):(u.isl.zh+' '+u.isl.en),'',
