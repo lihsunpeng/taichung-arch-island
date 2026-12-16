@@ -26,7 +26,7 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 #info h2{margin:2px 0;font-size:21px}#info .en{color:#5C5450;font-size:14px}
 #info .meta{color:#8A5E36;font-weight:700;margin:8px 0}
 #info p{line-height:1.65;margin:8px 0;font-size:15px}
-#info .src{font-size:13px;color:#546E7A;word-break:break-all}#info .src a{color:#1565C0;font-weight:800}
+#info .src{font-size:13px;color:#546E7A}#info .srcLabel{display:block;margin-top:10px;font-weight:700}#info a.photoBtn{display:flex;align-items:center;justify-content:center;min-height:50px;margin:8px 0;padding:13px 16px;background:#1565C0;color:#fff;border-radius:14px;font-size:17px;font-weight:900;text-decoration:none;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(21,101,192,.3);box-shadow:0 3px 10px #1565C055;position:relative;z-index:2}#info a.photoBtn:active{background:#0D47A1}#info a.photoBtn .en{color:#DCEEFF;font-size:13px;margin-left:8px}
 .badge{display:inline-block;background:#F6C46E;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;margin:4px 4px 0 0}
 #sheet{left:50%;transform:translateX(-50%);bottom:104px;width:min(560px,calc(100vw - 20px));display:none}
 #sheet h2{margin:0 0 10px;font-size:19px}
@@ -46,7 +46,7 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=44" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島75件 WebGL 3D v4</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島75件 WebGL 3D v5</span></span>
  <span id="styles" style="display:contents"></span>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
 </div>
@@ -106,7 +106,11 @@ const KINDS={
  festival:['parade','jazz','mazu','mazu','flower','christmas','dingban','sakura','balloon','wheat','mazuStage','rock','anime','christmasVillage','beach']};
 sites.forEach(s=>s.kind=KINDS[s.island][s.no-1]);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">📷 照片連結 Photo link：$1</a>');}
+function linkify(s){const segs=String(s||'').split('｜');let out='<span class="srcLabel">👇 點藍色按鈕，自動跳出照片 Tap the blue button to open photos</span>';let n=0;
+ for(const seg of segs){const m=seg.match(/https?:\/\/[^\s<]+/);if(!m)continue;const url=m[0];const label=seg.replace(url,'').replace(/[：:;；\s]+$/,'').trim();
+  const btn=n===0?'📷 看照片 <span class="en">See photo ↗</span>':(label.includes('官方')?'🏛 官方出處 <span class="en">Official source ↗</span>':'🔗 出處連結 <span class="en">Source link ↗</span>');
+  out+=(label?`<span class="srcLabel">${esc(label)}</span>`:'')+`<a class="photoBtn" href="${esc(url.replace(/[^\x00-\x7F]/g,c=>encodeURIComponent(c)))}" target="_blank" rel="noopener noreferrer">${btn}</a>`;n++;}
+ return out;}
 
 /* ---------- Three.js (external file, split loading) ---------- */
 const THREE=await import('./assets/three.module.js?v=3');
@@ -663,7 +667,7 @@ function select(s,fly){selected=s;stamps.add(s.island+':'+s.name);
   `<p><b>${archLabel}：</b>${esc(s.architect||'設計者未詳 Designer unknown')}</p>
    <p><b>經歷 History：</b>${esc(s.history||'經歷待查，未查到可靠資料，不編造。')}</p>
    <p class="en">${esc(s.historyEn||'History not yet verified.')}</p>
-   ${s.source?`<p class="src">出處 Source：${linkify(s.source)}<br><span class="en">Tap the link to see photos</span></p>`:''}
+   ${s.source?`<p class="src">出處 Source：${linkify(s.source)}</p>`:''}
    <p>集章 Stamps：${stamps.size}/75</p>`;
  showInfo(String(s.no).padStart(2,'0')+' '+s.name,s.en,s.isl.zh+' · '+s.meta,s.isl.en,
   '外框特色 Outline：'+s.feat,'',extra);
