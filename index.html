@@ -47,8 +47,9 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=59" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v11</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v16</span></span>
  <span id="styles" style="display:contents"></span>
+ <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
 </div>
 <div id="hint">拖曳旋轉 · 滾輪/雙指縮放 · 右鍵拖曳平移 · 點建築/橋/人/車/船開小卡<br>Drag to orbit · Scroll/pinch to zoom · Tap buildings, bridges, people, cars, boats</div>
@@ -907,7 +908,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    else guide.position.set(1.6,GY,-5.6);}
   showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
    guideOn?'導覽小人已出現，陪你走五島。':'導覽小人已休息。',guideOn?'The guide joins your walk.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v11：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v11: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v16：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v16: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
