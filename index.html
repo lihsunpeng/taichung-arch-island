@@ -47,7 +47,7 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=59" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v16</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v17</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -908,7 +908,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    else guide.position.set(1.6,GY,-5.6);}
   showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
    guideOn?'導覽小人已出現，陪你走五島。':'導覽小人已休息。',guideOn?'The guide joins your walk.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v16：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v16: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v17：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v17: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -1011,4 +1011,104 @@ document.getElementById('loading').style.display='none';
 window.__tc={sites,bridges:BRIDGES,people,cars,boats,select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
-</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月16日 First launched: Dec 16, 2026 AD"><span>最初上架：西元2026年12月16日</span><span lang="en">First launched: Dec 16, 2026 AD</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9998;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script></body></html>
+</script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月16日 First launched: Dec 16, 2026 AD"><span>最初上架：西元2026年12月16日</span><span lang="en">First launched: Dec 16, 2026 AD</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9998;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
+/* 按鈕群可往下縮小收合（2026-12-20 立勛實機批評：按鈕遮住全貌）：
+   預設收合只留緊湊工具列（回主頁＋展開/收起），點展開往下展開全部按鈕群，
+   點收起縮回，島嶼全貌完整可見。原 Coding 功能逐項保留，只控制顯示/隱藏。
+   台北島：開頭說明（致敬原文）為展開區，進入地圖後自動收合；
+   展開時工具列下方再顯示致敬原文一字不改。建築小卡/面板不收合，點建築照常開卡。 */
+(function(){
+ var css=document.createElement('style');
+ css.textContent=[
+ '#uiBar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));z-index:9999;display:flex;gap:6px;align-items:center;font-family:inherit}',
+ '#uiBar a,#uiToggle{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px #0003;border:2px solid #26323822;background:#FFF9EE;color:#263238;font-family:inherit;line-height:1.15}',
+ '#uiBar a{background:#17304A;color:#fff}',
+ '#uiToggle{background:#E8A04A;color:#fff;border-color:#fff}',
+ '#uiBar .en{font-size:12px;font-weight:700;margin-left:5px;opacity:.85}',
+ '#uiTribute{display:none;position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9997;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002;color:#263238}',
+ '#uiTribute a{color:#D95D39}',
+ 'body:not(.ui-collapsed):not(.ui-intro):not(.ui-own-tribute) #uiTribute{display:block}',
+ 'body:not(.ui-collapsed) #xdock{top:calc(262px + env(safe-area-inset-top,0px))}',
+ /* 收合態：所有按鈕群隱藏，只留工具列（小卡/面板/標籤不收） */
+ 'body.ui-intro #styleTop,body.ui-intro #xdock,body.ui-intro #xtry{display:none!important}',
+ 'body.ui-collapsed #root :has(canvas)>*:not(canvas):not(:has(canvas)):not(:has(a[href])):not([aria-label]){display:none!important}',
+ 'body.ui-collapsed #styleTop,body.ui-collapsed #xdock,body.ui-collapsed #xtry,body.ui-collapsed .first-launch-badge,body.ui-collapsed #top,body.ui-collapsed #dock,body.ui-collapsed #hint,body.ui-collapsed .ui-chrome{display:none!important}',
+ /* 展開態：按鈕群往下展開，避開工具列與致敬框，不遮作品 */
+ '@keyframes uiSlideDown{from{transform:translateY(-14px)}to{transform:translateY(0)}}',
+ 'body:not(.ui-collapsed) #styleTop{top:calc(150px + env(safe-area-inset-top,0px));animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #top{top:calc(60px + env(safe-area-inset-top,0px));animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #dock{animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) .ui-chrome{animation:uiSlideDown .28s ease}',
+ 'body:not(.ui-collapsed) #tribute{order:-1}',
+ '@media(max-width:640px){#uiBar a,#uiToggle{min-height:44px;padding:6px 12px;font-size:13px}}'
+ ].join('\n');
+ document.head.appendChild(css);
+
+ var bar=document.createElement('div');bar.id='uiBar';
+ bar.innerHTML='<a href="https://lihsunpeng.github.io/lihsun-studio/?v=59">← 回主網頁<span class="en">Home</span></a>';
+ var toggle=document.createElement('button');toggle.type='button';toggle.id='uiToggle';
+ bar.appendChild(toggle);document.body.appendChild(bar);
+
+ var trib=document.createElement('div');trib.id='uiTribute';
+ trib.innerHTML='向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。';
+ document.body.appendChild(trib);
+ if(document.getElementById('tribute'))document.body.classList.add('ui-own-tribute');
+
+ function introPresent(){return !!document.querySelector('[data-intro-scroll]');}
+ function setCollapsed(c){
+  document.body.classList.toggle('ui-collapsed',c);
+  toggle.setAttribute('aria-expanded',c?'false':'true');
+  toggle.innerHTML=c?'▼ 展開按鈕<span class="en">Expand</span>':'▲ 收起按鈕<span class="en">Collapse</span>';
+ }
+ var startExpanded=new URLSearchParams(location.search).get('ui')==='expanded';
+ setCollapsed(!startExpanded);
+
+ toggle.addEventListener('click',function(){
+  if(introPresent()&&!document.body.classList.contains('ui-collapsed')){
+   /* 開頭說明收合＝進入地圖並收合按鈕，看全貌 */
+   var btns=document.querySelectorAll('#root button');
+   for(var i=0;i<btns.length;i++){if(btns[i].textContent.indexOf('開始散步')>=0){btns[i].click();break;}}
+   setCollapsed(true);return;
+  }
+  setCollapsed(!document.body.classList.contains('ui-collapsed'));
+ });
+
+ /* 台北 React 按鈕群標記：地圖模式下最外層含按鈕的覆蓋層（底部島列/編號/頂部列），
+    排除含照片連結的建築小卡、aria-label 面板、開頭說明與標籤 */
+ var prevIntro=null;
+ function tagChrome(){
+  var intro=introPresent();
+  document.body.classList.toggle('ui-intro',intro);
+  if(prevIntro===null&&intro)setCollapsed(false);
+  else if(prevIntro===false&&intro)setCollapsed(false);
+  else if(prevIntro===true&&!intro&&!startExpanded)setCollapsed(true);
+  prevIntro=intro;
+  var root=document.getElementById('root');if(!root)return;
+  var els=root.querySelectorAll('div');
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   if(el.classList.contains('ui-chrome'))continue;
+   var cs=getComputedStyle(el);
+   if(cs.position!=='absolute'&&cs.position!=='fixed')continue;
+   if(el.querySelector('canvas'))continue;
+   if(el.querySelector('[data-intro-scroll]'))continue;
+   if(el.querySelector('a[href]'))continue;
+   if(el.getAttribute('aria-label'))continue;
+   if(!el.querySelector('button'))continue;
+   var r=el.getBoundingClientRect();
+   if(r.width<120||r.height<36)continue;
+   var p=el.parentElement,covered=false;
+   while(p&&p!==root){if(p.classList&&p.classList.contains('ui-chrome')){covered=true;break;}p=p.parentElement;}
+   if(!covered)el.classList.add('ui-chrome');
+  }
+ }
+ tagChrome();
+ setInterval(tagChrome,800);
+ if(window.MutationObserver){
+  var deb=null;
+  new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(tagChrome,150);})
+   .observe(document.body,{childList:true,subtree:true});
+ }
+})();
+
+</script></body></html>
