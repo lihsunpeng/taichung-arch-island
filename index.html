@@ -42,12 +42,54 @@ body.cute .ttl{background:#FFF9EE;border-color:#F2A9C4}button[aria-pressed="true
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;font-weight:800;font-size:18px;color:#1565C0;background:#CDEFF7cc;text-align:center;padding:20px}
 @media(max-width:900px){#hint{display:none}}
 @media(max-width:640px){#islands{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#dock .row:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#dock .row:last-child button{padding:2px 2px;line-height:1.15}#dock .row:last-child button .en{display:block}#top a{order:1}#music{order:2;margin-left:auto}.ttl{order:3;flex-basis:100%}#styles button{order:4}.first-launch-badge{bottom:calc(var(--dockH,0px) + 16px + env(safe-area-inset-bottom))!important}body.card-open .first-launch-badge{bottom:calc(8px + env(safe-area-inset-bottom))!important}#dock button{padding:4px 7px}#nums{max-height:64px}.ttl{font-size:14px;padding:6px 10px}button{font-size:12px;padding:5px 8px;min-height:40px}button .en{font-size:12px}#top a{display:inline-flex;align-items:center;min-height:40px}#hint{display:none}body.card-open #dock{display:none}#info{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-height:min(60dvh,calc(100dvh - 230px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#info .srcBtns{bottom:-12px}#sheet{bottom:calc(62px + env(safe-area-inset-bottom));max-height:62dvh}.panel{padding:12px}}
+
+/* ===== 台中建築島 3D 地球片頭（v18）===== */
+#intro3d{position:fixed;inset:0;z-index:10000;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:#02040c;transition:opacity .9s ease}
+#intro3d.done{opacity:0;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#speed{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0}
+#islandWrap{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;background:#79c2de}
+#islandImg{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%) scale(1.18);transform-origin:50% 52%}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffffff 0%,#dff3ff 45%,#9fd8ff 100%);opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,10,.55) 100%)}
+#introLabel{position:absolute;left:0;right:0;bottom:calc(17vh + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:clamp(34px,8vw,64px);font-weight:900;letter-spacing:.35em;text-indent:.35em;text-shadow:0 0 26px #6db9ff,0 2px 10px #000;pointer-events:none}
+#introLabel.pop{animation:introPop 2.6s ease both}
+@keyframes introPop{0%{opacity:0;transform:translateY(16px) scale(.94)}18%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+#introSub{position:absolute;left:0;right:0;bottom:calc(12.5vh + env(safe-area-inset-bottom));text-align:center;color:#d6e7ff;font-size:16px;font-weight:700;letter-spacing:.5em;text-indent:.5em;text-shadow:0 1px 6px #000;pointer-events:none}
+#introTitle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;transition:opacity .7s ease;pointer-events:none}
+#introTitle.show{opacity:1}
+#introTitle .plate{padding:22px 34px;border-radius:28px;background:rgba(12,40,70,.42);backdrop-filter:blur(3px);box-shadow:0 8px 40px rgba(0,20,50,.25)}
+#introTitle .zh{font-size:clamp(38px,9vw,72px);font-weight:900;letter-spacing:.18em;text-indent:.18em;color:#fff;text-shadow:0 0 30px #1d5f9c,0 3px 12px #06203d}
+#introTitle .en{margin-top:10px;font-size:15px;letter-spacing:.36em;text-indent:.36em;color:#fff4cf;font-weight:800}
+#introTitle .note{margin-top:14px;font-size:14px;color:#fff;opacity:.95}
+#introStart{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:3;background:#ffd34d;color:#231a02;border:none;border-radius:999px;padding:16px 34px;font-size:20px;font-weight:900;box-shadow:0 0 34px #ffd34d88;cursor:pointer;min-height:56px}
+#introStart .en{display:block;font-size:13px;letter-spacing:.14em;margin-top:2px}
+#introSkip{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));z-index:3;display:none;background:#0b1a2e88;color:#fff;border:1.5px solid #ffffff88;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:46px;backdrop-filter:blur(4px)}
+#introSkip .en{font-size:12px;color:#d6e7ff}
+@media (max-height:700px) and (orientation:portrait){#introLabel{bottom:calc(19vh + env(safe-area-inset-bottom))}#introSub{bottom:calc(13.5vh + env(safe-area-inset-bottom))}}
+
+/* 片頭期間隱藏本頁介面（含收合工具列、致敬說明、最初上架標記），片頭結束移除後恢復 */
+body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,body:has(#intro3d) #uiBar,body:has(#intro3d) #uiTribute,body:has(#intro3d) .first-launch-badge{display:none!important}
+#intro3d button{font-family:inherit;border:none;line-height:normal}
+#intro3d #introSkip{border:1.5px solid #ffffff88}
 </style></head><body>
+<div id="intro3d" aria-label="台中建築島開場 Taichung Architecture Island intro">
+ <canvas id="gl"></canvas>
+ <canvas id="speed"></canvas>
+ <div id="islandWrap"><img id="islandImg" alt=""></div>
+ <div id="flash"></div>
+ <div id="vig"></div>
+ <div id="introLabel">外太空</div><div id="introSub">OUTER SPACE</div>
+ <div id="introTitle"><div class="plate"><div class="zh">台中建築島</div><div class="en">TAICHUNG ARCHITECTURE ISLAND</div><div class="note">外太空 → 地球 → 台灣 → 台中</div></div></div>
+ <button id="introStart">▶ 開始旅程<span class="en">START THE JOURNEY · 交響樂開場</span></button>
+ <button id="introSkip">跳過 <span class="en">Skip</span></button>
+</div>
+
 <canvas id="cv"></canvas>
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=62" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v17</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v18</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -908,7 +950,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    else guide.position.set(1.6,GY,-5.6);}
   showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
    guideOn?'導覽小人已出現，陪你走五島。':'導覽小人已休息。',guideOn?'The guide joins your walk.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v17：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v17: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v18：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v18: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -1111,4 +1153,6 @@ window.__sites=sites;window.__bridges=BRIDGES;
  }
 })();
 
-</script></body></html>
+</script>
+<script type="module" src="./assets/intro3d.js?v=1"></script>
+</body></html>
