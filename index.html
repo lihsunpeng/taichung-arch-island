@@ -89,7 +89,7 @@ body:has(#intro3d) .bar,body:has(#intro3d) #hint,body:has(#intro3d) #loading,bod
 <div id="loading">台中建築島 3D 載入中…<br>Loading Taichung Architecture Island 3D…</div>
 <div class="bar" id="top">
  <a href="https://lihsunpeng.github.io/lihsun-studio/?v=65" style="background:#17304A;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;text-decoration:none;font-size:14px;box-shadow:0 2px 6px #0002">← 回主網頁 <span style="font-size:12px">Home</span></a>
- <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v22</span></span>
+ <span class="ttl">台中建築島 <span class="en">TAICHUNG ARCHITECTURE ISLAND · 五島89件 WebGL 3D v23</span></span>
  <span id="styles" style="display:contents"></span>
  <div id="tribute" style="flex-basis:100%;background:#FFF9EE;border:1px solid #E07856;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px #0002">向 <a href="https://puma.taipei" target="_blank" rel="noopener noreferrer" style="color:#D95D39">Puma 的 HEART 政策島</a> 致敬。本頁為獨立建築導覽創作，靈感來源來自Puma的HEART政策島的二創，非官方、未獲授權或背書；互動語彙受其啟發，內容與觀點為本頁自製。 <button type="button" aria-label="關閉致敬說明 Close" onclick="document.getElementById('tribute').style.display='none'" style="min-height:40px;padding:4px 10px">關閉 <span class="en">Close</span></button></div>
  <button id="music" aria-pressed="false">♪ 全新音樂 <span class="en">New Music</span></button>
@@ -923,7 +923,7 @@ function buildAll(){if(world){scene.remove(world);
   m.userData={type:'car',idx:ci,bridge:b,ph:(bi*0.29+i*0.52)%1,sp:0.03+((ci*5)%3)*0.007,lane:i?0.24:-0.24};
   cars.push(m);world.add(m);ci++;}});
  for(let i=0;i<9;i++){const m=boatMesh(i);
-  m.userData={type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.014+((i*7)%3)*0.004,rx:17.5+(i%3)*2.2,rz:14+(i%3)*1.8};
+  m.userData={type:'boat',idx:i,ph:i/9*Math.PI*2,sp:0.014+((i*7)%3)*0.004,rx:23.2+(i%3)*1.2,rz:19.0+(i%3)*1.0};
   boats.push(m);world.add(m);}
  guide=personMesh(3,true);guide.visible=guideOn;
  const gl=labelSprite('立勛導覽','Guide',0.8,'#18A6F0','#FFFFFF');gl.position.y=1.55;guide.add(gl);
@@ -1083,7 +1083,7 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const act=b.da
    else guide.position.set(1.6,GY,-5.6);}
   showInfo('導覽小人 Guide','','立勛 Q版導覽','Lihsun Q guide',
    guideOn?'導覽小人已出現，陪你走五島。':'導覽小人已休息。',guideOn?'The guide joins your walk.':'Guide hidden.');}
- if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v22：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。v22 四層階梯平台環島每層漫步坐聊天、階梯連通到水邊；v21 階梯小人放大2倍＋顯眼傘／野餐墊／亮色帽、正面岸邊兩座主階梯加寬，手機總覽一眼可見；每島4座階梯、14人走上走下、坐階梯邊看風景、兩兩交談。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v22: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. v22 four terrace levels ring each island with strolling/sitting/chatting people and stairs to the water; v21 doubles stair people with bright umbrellas/picnic blankets/hats on widened front shore stairs, visible at phone overview; 4 staircases and 14 people per island. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
+ if(act==='about'){openSheet(`<h2>關於 About</h2><p>台中建築島 WebGL 3D v23：五島89件（時光18、美食16、現代19、當代21、節慶15），現代島1890–1963年、當代島1970年以後與未來建築，可拖曳旋轉、縮放。移植台北建築島架構：厚量體島、參數建模、人車船、具名橋樑、編號、點選資料、搜尋、測驗、導覽、集章、四風格切換；音樂為台中主題全新創作四編曲。節慶島標2026日期並可依月份篩選。v22 四層階梯平台環島每層漫步坐聊天、階梯連通到水邊；v21 階梯小人放大2倍＋顯眼傘／野餐墊／亮色帽、正面岸邊兩座主階梯加寬，手機總覽一眼可見；每島4座階梯、14人走上走下、坐階梯邊看風景、兩兩交談。建築師與經歷查證列入，查不到明說未詳、不編造；普利茲克獎得主特別標明。</p><p class="en">WebGL 3D v23: five islands, 89 sites (History 18, Food 16, Modern 19, Contemporary 21, Festival 15), orbit and zoom. v22 four terrace levels ring each island with strolling/sitting/chatting people and stairs to the water; v21 doubles stair people with bright umbrellas/picnic blankets/hats on widened front shore stairs, visible at phone overview; 4 staircases and 14 people per island. Taipei Architecture Island architecture transplanted with brand-new Taichung music. Architects verified; unknowns stated, never invented; Pritzker laureates flagged.</p>`);}
 });
 /* ---------- pointer orbit / pinch / tap picking ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -1237,7 +1237,7 @@ if(bridgeQ){const b=BRIDGES.find(x=>x.zh===bridgeQ);if(b){const A=ISLANDS[b.a],B
  cam.tx=(A.cx+B.cx)/2;cam.tz=(A.cz+B.cz)/2;cam.ty=GY+0.6;cam.radius=13;showBridge(b);}}
 applyCam();animate();
 document.getElementById('loading').style.display='none';
-window.__tc={sites,bridges:BRIDGES,get people(){return people},get cars(){return cars},get boats(){return boats},get flags(){return flagCount},get stairBubbles(){return stairBubbles},get stairPeople(){return people.filter(p=>p.userData.stair)},version:'v22',select,THREE,scene,camera,
+window.__tc={sites,bridges:BRIDGES,get people(){return people},get cars(){return cars},get boats(){return boats},get flags(){return flagCount},get stairBubbles(){return stairBubbles},get stairPeople(){return people.filter(p=>p.userData.stair)},version:'v23',select,THREE,scene,camera,
  get style(){return style},setStyle(k){document.querySelector(`#styles button[data-style="${k}"]`)?.click();}};
 window.__sites=sites;window.__bridges=BRIDGES;
 </script><div class="first-launch-badge" aria-label="最初上架：西元2026年12月16日 First launched: Dec 16, 2026 AD"><span>最初上架：西元2026年12月16日</span><span lang="en">First launched: Dec 16, 2026 AD</span></div><style>.first-launch-badge{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9998;pointer-events:none;display:flex;flex-direction:column;gap:0;padding:3px 7px;border-radius:10px;background:rgba(20,38,56,.55);color:#fff;font-size:12.5px;line-height:1.3;letter-spacing:.02em;backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.25)}.first-launch-badge span[lang=en]{font-size:12.5px;opacity:.92}</style><script>(function(){var d=document.getElementById('dock');if(!d||!window.ResizeObserver)return;function set(){document.documentElement.style.setProperty('--dockH',(d.offsetParent?d.offsetHeight:0)+'px');}new ResizeObserver(set).observe(d);set();})();</script><script>
